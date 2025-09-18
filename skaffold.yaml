@@ -1,0 +1,34 @@
+apiVersion: skaffold/v4beta6
+kind: Config
+metadata:
+  name: microservices
+build:
+  artifacts:
+  - image: user-service
+    context: services/user-service
+    docker:
+      dockerfile: Dockerfile
+  - image: order-service
+    context: services/order-service
+    docker:
+      dockerfile: Dockerfile
+  - image: api-gateway
+    context: services/api-gateway
+    docker:
+      dockerfile: Dockerfile
+deploy:
+  kubectl:
+    manifests:
+    - k8s/infrastructure/*.yaml
+    - k8s/services/**/*.yaml
+portForward:
+- resourceType: service
+  resourceName: api-gateway
+  namespace: microservices
+  port: 80
+  localPort: 8080
+- resourceType: service
+  resourceName: rabbitmq
+  namespace: infrastructure
+  port: 15672
+  localPort: 15672

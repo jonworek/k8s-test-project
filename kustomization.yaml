@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- k8s/infrastructure/00-namespaces.yaml
+- k8s/infrastructure/01-secrets.yaml
+- k8s/infrastructure/02-configmaps.yaml
+- k8s/infrastructure/03-postgres-cluster/
+- k8s/infrastructure/04-redis/
+- k8s/infrastructure/05-rabbitmq/
+- k8s/services/user-service/
+- k8s/services/api-gateway/
+
+images:
+- name: user-service
+  newTag: latest
+- name: api-gateway
+  newTag: latest
+
+commonLabels:
+  environment: development
+  project: microservices-k8s
